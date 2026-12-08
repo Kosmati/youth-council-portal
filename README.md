@@ -177,6 +177,6 @@ User accounts are never touched. Votes of deleted initiatives are removed automa
 
 ## License
 
-Released for educational and portfolio purposes.
+Released under the [MIT License](LICENSE).
 
 **Author:** Mateusz Kostrzeński ("Wykonano przez Mateusz Kostrzeński")
