@@ -1,0 +1,71 @@
+-- =============================================================================
+-- Author: Mateusz Kostrzeński
+-- clear_sample_data.sql  --  HOW TO REMOVE THE SAMPLE (DEMO) INITIATIVES
+--
+-- The file schema.sql fills the database with 9 example initiatives so that the
+-- board is not empty on the first run. Before you use the portal for real, remove
+-- them. Pick ONE of the options below.
+--
+-- HOW TO RUN:
+--   1. Open http://localhost/phpmyadmin and choose the database "youth_council_portal".
+--   2. (Recommended) Click "Export" first to make a backup.
+--   3. Open the "SQL" tab, paste ONLY the option you want (not the whole file), click "Go".
+--
+-- USER ACCOUNTS ARE NEVER TOUCHED by any option here (the `users` table stays as it is).
+-- =============================================================================
+
+USE youth_council_portal;
+
+-- -----------------------------------------------------------------------------
+-- OPTION A  -  delete ONLY the 9 sample initiatives, keep everything you added
+-- Safe choice if you already added real initiatives. It matches the sample rows
+-- by exact title + author, so your own entries are not affected.
+-- Tip: run the SELECT first to preview what will be deleted.
+-- -----------------------------------------------------------------------------
+-- SELECT id, title, author_name FROM initiatives WHERE (title, author_name) IN (
+--   ('Night Bus Route Expansion for Students',            'Alex K.'),
+--   ('Free Cybersecurity & Digital Hygiene Workshops',    'Maya W.'),
+--   ('Youth Participatory Micro-Grants Portal',           'Daniel R.'),
+--   ('24/7 Quiet Study Zones in District Libraries',      'Sofia L.'),
+--   ('Bezpłatne korepetycje rówieśnicze w bibliotekach',  'Kasia M.'),
+--   ('地域の公園での清掃活動デー',                          'ユイ T.'),
+--   ('校园开放日:青少年职业体验计划',                        '李明'),
+--   ('Bicycle Parking and Repair Stations at Schools',    'Nina P.'),
+--   ('Open-Air School Sports Days in City Parks',         'Tomas B.')
+-- );
+--
+-- DELETE FROM initiatives WHERE (title, author_name) IN (
+--   ('Night Bus Route Expansion for Students',            'Alex K.'),
+--   ('Free Cybersecurity & Digital Hygiene Workshops',    'Maya W.'),
+--   ('Youth Participatory Micro-Grants Portal',           'Daniel R.'),
+--   ('24/7 Quiet Study Zones in District Libraries',      'Sofia L.'),
+--   ('Bezpłatne korepetycje rówieśnicze w bibliotekach',  'Kasia M.'),
+--   ('地域の公園での清掃活動デー',                          'ユイ T.'),
+--   ('校园开放日:青少年职业体验计划',                        '李明'),
+--   ('Bicycle Parking and Repair Stations at Schools',    'Nina P.'),
+--   ('Open-Air School Sports Days in City Parks',         'Tomas B.')
+-- );
+-- (Votes attached to the deleted rows disappear automatically: ON DELETE CASCADE.)
+
+-- -----------------------------------------------------------------------------
+-- OPTION B  -  delete ALL initiatives and ALL votes (completely empty board)
+-- WARNING: this also deletes initiatives you added yourself. Back up first!
+-- Remove the "-- " at the start of the lines below to activate them.
+-- -----------------------------------------------------------------------------
+-- DELETE FROM votes;
+-- DELETE FROM initiatives;
+-- ALTER TABLE initiatives AUTO_INCREMENT = 1;   -- numbering starts from #1 again
+-- ALTER TABLE votes       AUTO_INCREMENT = 1;
+
+-- -----------------------------------------------------------------------------
+-- OPTION C  -  no SQL at all: delete them in the portal
+-- Log in as board or admin -> "Council Panel" -> press "Delete" on each sample
+-- initiative. Good when you only want to remove a few.
+-- -----------------------------------------------------------------------------
+
+-- -----------------------------------------------------------------------------
+-- OPTION D  -  fresh install WITHOUT sample data
+-- Before the first import, open database/schema.sql in a text editor and delete the
+-- whole block that begins with "INSERT INTO initiatives" and ends with ");" just
+-- above the last comment. Then import the file. The tables are created empty.
+-- -----------------------------------------------------------------------------
